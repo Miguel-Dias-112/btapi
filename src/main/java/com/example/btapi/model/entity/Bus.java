@@ -22,6 +22,7 @@ public class Bus {
     private String prefix;       // identificação da empresa
     private Integer capacity;
 
+    
     @ManyToOne
-    private BusLine line;
+    private Route line;
 }
