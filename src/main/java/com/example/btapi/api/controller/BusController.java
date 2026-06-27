@@ -55,44 +55,29 @@ public class BusController {
 
     @PostMapping
     public ResponseEntity post(@RequestBody BusDTO dto) {
-
         try {
-
             Bus bus = converter(dto);
-
             bus = service.salvar(bus);
-
             return new ResponseEntity(bus, HttpStatus.CREATED);
-
         } catch (RegraNegocioException e) {
-
             return ResponseEntity.badRequest().body(e.getMessage());
-
         }
     }
+
 
     @PutMapping("/{id}")
     public ResponseEntity atualizar(@PathVariable("id") Long id,
                                     @RequestBody BusDTO dto) {
-
         if (!service.getBusById(id).isPresent()) {
             return new ResponseEntity("Bus not found", HttpStatus.NOT_FOUND);
         }
-
         try {
-
             Bus bus = converter(dto);
-
             bus.setId(id);
-
-            service.salvar(bus);
-
+            bus = service.salvar(bus); // atribuir o retorno!
             return ResponseEntity.ok(bus);
-
         } catch (RegraNegocioException e) {
-
             return ResponseEntity.badRequest().body(e.getMessage());
-
         }
     }
 
@@ -119,36 +104,24 @@ public class BusController {
     }
 
     public Bus converter(BusDTO dto) {
-
-        ModelMapper modelMapper = new ModelMapper();
-
-        Bus bus = modelMapper.map(dto, Bus.class);
+        Bus bus = new Bus();
+        bus.setPlate(dto.getPlate());
+        bus.setModel(dto.getModel());
+        bus.setCapacity(dto.getCapacity());
 
         if (dto.getGarageId() != null) {
-
-            Optional<Garage> garage = garageService.getGarageById(dto.getGarageId());
-
-            garage.ifPresent(bus::setGarage);
-
+            garageService.getGarageById(dto.getGarageId())
+                    .ifPresent(bus::setGarage);
         }
-
         if (dto.getRouteId() != null) {
-
-            Optional<Route> route = routeService.getRouteById(dto.getRouteId());
-
-            route.ifPresent(bus::setRoute);
-
+            routeService.getRouteById(dto.getRouteId())
+                    .ifPresent(bus::setRoute);
         }
-
         if (dto.getStatusId() != null) {
-
-            Optional<BusStatus> status = busStatusService.getBusStatusById(dto.getStatusId());
-
-            status.ifPresent(bus::setStatus);
-
+            busStatusService.getBusStatusById(dto.getStatusId())
+                    .ifPresent(bus::setStatus);
         }
 
         return bus;
     }
-
 }
