@@ -1,5 +1,7 @@
 package com.example.btapi.api.dto;
+import com.example.btapi.model.entity.Route;
 import lombok.Data;
+import org.modelmapper.ModelMapper;
 
 @Data
 public class RouteDTO {
@@ -19,4 +21,10 @@ public class RouteDTO {
 
     private Double destinationLatitude;
     private Double destinationLongitude;
+    public static RouteDTO create(Route route) {
+
+        ModelMapper modelMapper = new ModelMapper();
+
+        return modelMapper.map(route, RouteDTO.class);
+    }
 }
