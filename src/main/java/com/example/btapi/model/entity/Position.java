@@ -1,3 +1,4 @@
+package com.example.btapi.model.entity;
 
 import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
