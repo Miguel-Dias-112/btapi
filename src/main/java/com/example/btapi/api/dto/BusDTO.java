@@ -14,13 +14,12 @@ public class BusDTO {
     private Integer capacity;
 
     private Long garageId;
-
+    private Long driverId;
     private Long routeId;
 
     private Long statusId;
     private Double latitude;
     private Double longitude;
-
     public static BusDTO create(Bus bus) {
 
         ModelMapper modelMapper = new ModelMapper();
@@ -35,7 +34,8 @@ public class BusDTO {
 
         if (bus.getStatus() != null)
             dto.setStatusId(bus.getStatus().getId());
-
+        if (bus.getDriver() != null) //
+            dto.setDriverId(bus.getDriver().getId());
         return dto;
     }
 }

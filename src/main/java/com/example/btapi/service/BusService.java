@@ -38,6 +38,13 @@ public class BusService {
         repository.delete(bus);
     }
 
+    public List<Bus> getBusesByDriver(Long driverId) {
+        if (driverId == null || driverId == 0) {
+            throw new RegraNegocioException("Driver inválido");
+        }
+        return repository.findByDriverId(driverId);
+    }
+
     public void validar(Bus bus) {
 
         if (bus.getPlate() == null || bus.getPlate().trim().isEmpty()) {
@@ -58,6 +65,10 @@ public class BusService {
 
         if (bus.getRoute() == null || bus.getRoute().getId() == null || bus.getRoute().getId() == 0) {
             throw new RegraNegocioException("Route inválida");
+        }
+
+        if (bus.getDriver() == null || bus.getDriver().getId() == null || bus.getDriver().getId() == 0) {
+            throw new RegraNegocioException("Motorista inválido");
         }
 
         if (bus.getStatus() == null || bus.getStatus().getId() == null || bus.getStatus().getId() == 0) {

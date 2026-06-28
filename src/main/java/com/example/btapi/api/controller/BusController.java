@@ -5,10 +5,7 @@ import com.example.btapi.model.entity.Bus;
 import com.example.btapi.model.entity.BusStatus;
 import com.example.btapi.model.entity.Garage;
 import com.example.btapi.model.entity.Route;
-import com.example.btapi.service.BusService;
-import com.example.btapi.service.BusStatusService;
-import com.example.btapi.service.GarageService;
-import com.example.btapi.service.RouteService;
+import com.example.btapi.service.*;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -29,6 +26,7 @@ public class BusController {
     private final GarageService garageService;
     private final RouteService routeService;
     private final BusStatusService busStatusService;
+    private final DriverService driverService;
 
     @GetMapping
     public ResponseEntity get() {
@@ -52,7 +50,11 @@ public class BusController {
 
         return ResponseEntity.ok(bus.map(BusDTO::create));
     }
-
+    @GetMapping("/driver/{driverId}")
+    public ResponseEntity<List<BusDTO>> getByDriver(@PathVariable Long driverId) {
+        List<Bus> buses = service.getBusesByDriver(driverId);
+        return ResponseEntity.ok(buses.stream().map(BusDTO::create).toList());
+    }
     @PostMapping
     public ResponseEntity post(@RequestBody BusDTO dto) {
         try {
@@ -110,7 +112,6 @@ public class BusController {
         bus.setCapacity(dto.getCapacity());
         bus.setLatitude(dto.getLatitude());
         bus.setLongitude(dto.getLongitude());
-
         if (dto.getGarageId() != null) {
             garageService.getGarageById(dto.getGarageId())
                     .ifPresent(bus::setGarage);
@@ -123,7 +124,10 @@ public class BusController {
             busStatusService.getBusStatusById(dto.getStatusId())
                     .ifPresent(bus::setStatus);
         }
-
+        if (dto.getDriverId() != null) {
+            driverService.getDriverById(dto.getDriverId())
+                    .ifPresent(bus::setDriver);
+        }
         return bus;
     }
 }

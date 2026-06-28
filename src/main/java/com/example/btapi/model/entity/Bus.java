@@ -34,4 +34,7 @@ public class Bus {
     @ManyToOne
     private BusStatus status;
 
+    @ManyToOne
+    private  Driver driver;
+
 }
