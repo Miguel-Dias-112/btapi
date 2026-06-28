@@ -1,6 +1,6 @@
 package com.example.btapi.api.controller;
+import com.example.btapi.api.dto.BusDTO;
 import com.example.btapi.exception.RegraNegocioException;
-import com.example.btapi.model.dto.BusDTO;
 import com.example.btapi.model.entity.Bus;
 import com.example.btapi.model.entity.BusStatus;
 import com.example.btapi.model.entity.Garage;
@@ -108,6 +108,8 @@ public class BusController {
         bus.setPlate(dto.getPlate());
         bus.setModel(dto.getModel());
         bus.setCapacity(dto.getCapacity());
+        bus.setLatitude(dto.getLatitude());
+        bus.setLongitude(dto.getLongitude());
 
         if (dto.getGarageId() != null) {
             garageService.getGarageById(dto.getGarageId())

@@ -26,7 +26,6 @@ public class BusStatusController {
     public ResponseEntity get() {
 
         List<BusStatus> statuses = service.getBusStatuses();
-
         return ResponseEntity.ok(
                 statuses.stream()
                         .map(BusStatusDTO::create)

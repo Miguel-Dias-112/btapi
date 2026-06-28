@@ -20,6 +20,9 @@ public class Bus {
 
     private String model;
 
+    private Double latitude;
+    private Double longitude;
+
     private Integer capacity;
 
     @ManyToOne
@@ -30,4 +33,5 @@ public class Bus {
 
     @ManyToOne
     private BusStatus status;
+
 }

@@ -1,4 +1,4 @@
-package com.example.btapi.model.dto;
+package com.example.btapi.api.dto;
 
 import com.example.btapi.model.entity.Bus;
 import lombok.Data;
@@ -6,7 +6,7 @@ import org.modelmapper.ModelMapper;
 
 @Data
 public class BusDTO {
-
+    private  Long id;
     private String plate;
 
     private String model;
@@ -18,6 +18,8 @@ public class BusDTO {
     private Long routeId;
 
     private Long statusId;
+    private Double latitude;
+    private Double longitude;
 
     public static BusDTO create(Bus bus) {
 

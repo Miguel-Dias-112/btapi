@@ -5,7 +5,7 @@ import org.modelmapper.ModelMapper;
 
 @Data
 public class RouteDTO {
-
+    private Long id;
     private String name;
 
     private String origin;

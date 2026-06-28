@@ -6,7 +6,7 @@ import org.modelmapper.ModelMapper;
 
 @Data
 public class StopDTO {
-
+    private Long id;
     private String name;
 
     private Double latitude;

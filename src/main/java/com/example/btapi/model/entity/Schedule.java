@@ -27,5 +27,5 @@ public class Schedule {
     private LocalTime arrivalTime;
 
     @ManyToOne
-    private Bus bus;
+    private Route route;
 }

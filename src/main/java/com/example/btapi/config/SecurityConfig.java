@@ -18,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import static org.springframework.http.HttpMethod.GET;
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -52,11 +53,14 @@ public class SecurityConfig {
                 .cors(cors -> cors.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/usuarios/**").permitAll()
-                        .requestMatchers("/api/v1/stops/**").permitAll()
-                        .requestMatchers("/api/v1/coordinates/**").permitAll()
+                        .requestMatchers(GET, "/api/v1/stops/**").permitAll()
+                        .requestMatchers(GET, "/api/v1/coordinates/**").permitAll()
+                        .requestMatchers( "/api/v1/buses/**").permitAll()
+                        .requestMatchers(GET, "/api/v1/routes/**").permitAll()
+                        .requestMatchers(GET, "/api/v1/schedules/**").permitAll()
+                        .requestMatchers(GET, "/api/v1/bus-status/**").permitAll()
 
-                        .requestMatchers("/api/v1/produtos/**").permitAll()
+                        .requestMatchers("/api/v1/schedules/**").permitAll()
                         .requestMatchers("/api/v1/garages/**").hasAnyRole("ADMIN")
                         .requestMatchers("/api/v1/lojas/**").hasAnyRole("ADMIN")
                         .requestMatchers("/api/v1/colaboradores/**").hasAnyRole("ADMIN")
