@@ -54,6 +54,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/usuarios/**").permitAll()
                         .requestMatchers("/api/v1/stops/**").permitAll()
+                        .requestMatchers("/api/v1/coordinates/**").permitAll()
+
                         .requestMatchers("/api/v1/produtos/**").permitAll()
                         .requestMatchers("/api/v1/garages/**").hasAnyRole("ADMIN")
                         .requestMatchers("/api/v1/lojas/**").hasAnyRole("ADMIN")
