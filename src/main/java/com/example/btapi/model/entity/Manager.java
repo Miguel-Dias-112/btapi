@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Manager extends UfjfPerson {
 
-    private String ProfissionalId;
+    private String profissionalId;
 
 
 }

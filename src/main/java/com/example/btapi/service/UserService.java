@@ -43,7 +43,7 @@ public class UserService implements UserDetailsService {
 
     public UserDetails auth(Usr usr){
         UserDetails user = loadUserByUsername(usr.getLogin());
-        boolean senhasBatem = encoder.matches(usr.getSenha(), user.getPassword());
+        boolean senhasBatem = encoder.matches(usr.getPassword(), user.getPassword());
 
         if (senhasBatem){
             return user;
@@ -64,7 +64,7 @@ public class UserService implements UserDetailsService {
         return User
                 .builder()
                 .username(usr.getLogin())
-                .password(usr.getSenha())
+                .password(usr.getPassword())
                 .roles(roles)
                 .build();
     }

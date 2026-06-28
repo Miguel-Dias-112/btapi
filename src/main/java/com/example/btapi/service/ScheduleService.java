@@ -59,7 +59,7 @@ public class ScheduleService {
         }
 
         if (schedule.getRoute() == null || schedule.getRoute().getId() == null) {
-            throw new RegraNegocioException("Invalid bus");
+            throw new RegraNegocioException("Invalid route");
         }
     }
 }

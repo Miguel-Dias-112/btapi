@@ -62,7 +62,7 @@ public class UserController {
 
             Usr user = convert(dto);
             String encryptedPassword = passwordEncoder.encode(dto.getPassword());
-            user.setSenha(encryptedPassword);
+            user.setPassword(encryptedPassword);
 
             user = service.save(user);
             return new ResponseEntity(user, HttpStatus.CREATED);
@@ -77,7 +77,7 @@ public class UserController {
         try {
             Usr user = Usr.builder()
                     .login(credentials.getLogin())
-                    .senha(credentials.getSenha())
+                    .password(credentials.getPassword())
                     .build();
 
             UserDetails authenticatedUser = userService.auth(user);

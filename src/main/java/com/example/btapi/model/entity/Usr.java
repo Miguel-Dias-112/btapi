@@ -23,6 +23,6 @@ public class Usr {
 
     private String login;
     private String cpf;
-    private String senha;
+    private String password;
     private boolean admin;
 }

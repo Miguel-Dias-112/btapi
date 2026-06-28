@@ -7,5 +7,5 @@ import lombok.NoArgsConstructor;
 public class CredenciaisDTO {
     private Long id;
     private String login;
-    private String senha;
+    private String password;
 }

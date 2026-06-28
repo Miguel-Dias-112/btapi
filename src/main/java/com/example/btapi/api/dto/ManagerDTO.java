@@ -15,7 +15,7 @@ public class ManagerDTO {
     private String cpf;
     private String email;
     private String celular;
-    private String ProfissionalId;
+    private String profissionalId;
     public static ManagerDTO create(Manager manager) {
         ModelMapper modelMapper = new ModelMapper();
         ManagerDTO dto = modelMapper.map(manager, ManagerDTO.class);

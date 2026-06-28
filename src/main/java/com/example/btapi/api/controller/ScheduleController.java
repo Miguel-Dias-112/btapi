@@ -103,9 +103,9 @@ public class ScheduleController {
     }
 
     @GetMapping("/Route/{routeId}")
-    public ResponseEntity getByBus(@PathVariable Long busId) {
+    public ResponseEntity getByBus(@PathVariable Long routeId) {
 
-        List<Schedule> schedules = service.getSchedulesByRouteId(busId);
+        List<Schedule> schedules = service.getSchedulesByRouteId(routeId);
 
         return ResponseEntity.ok(
                 schedules.stream()
