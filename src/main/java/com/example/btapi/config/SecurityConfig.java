@@ -61,6 +61,8 @@ public class SecurityConfig {
                         .requestMatchers(GET, "/api/v1/bus-status/**").permitAll()
                         .requestMatchers( "/api/v1/drivers/**").permitAll()
 
+                        .requestMatchers( "/api/v1/users/**").permitAll()
+
                         .requestMatchers("/api/v1/schedules/**").permitAll()
                         .requestMatchers("/api/v1/garages/**").hasAnyRole("ADMIN")
                         .requestMatchers("/api/v1/lojas/**").hasAnyRole("ADMIN")

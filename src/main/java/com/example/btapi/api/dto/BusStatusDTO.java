@@ -6,7 +6,7 @@ import org.modelmapper.ModelMapper;
 
 @Data
 public class BusStatusDTO {
-
+    private Long id;
     private String description;
 
     public static BusStatusDTO create(BusStatus status) {

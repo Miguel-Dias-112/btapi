@@ -5,6 +5,7 @@ import org.modelmapper.ModelMapper;
 
 @Data
 public class GarageDTO {
+    private Long id;
 
     private String name;
 

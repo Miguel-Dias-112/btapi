@@ -8,4 +8,7 @@ import java.util.List;
 @Repository
 public interface BusRepository extends JpaRepository<Bus, Long> {
     List<Bus> findByDriverId(Long driverId);
+    List<Bus> findByRouteId(Long routeId);
+    List<Bus> findByGarageId(Long routeId);
+    List<Bus> findByStatusId(Long statusId);
 }

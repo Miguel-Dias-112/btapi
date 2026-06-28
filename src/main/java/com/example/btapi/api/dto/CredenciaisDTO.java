@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class CredenciaisDTO {
+    private Long id;
     private String login;
     private String senha;
 }

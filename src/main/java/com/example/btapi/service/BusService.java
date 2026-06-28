@@ -44,7 +44,15 @@ public class BusService {
         }
         return repository.findByDriverId(driverId);
     }
-
+    public List<Bus> getBusesByRoute(Long scheduleId) {
+        return repository.findByRouteId(scheduleId);
+    }
+    public List<Bus> getBusesByGarage(Long garageId) {
+        return repository.findByGarageId(garageId);
+    }
+    public List<Bus> getBusesByStatus(Long statusId) {
+        return repository.findByStatusId(statusId);
+    }
     public void validar(Bus bus) {
 
         if (bus.getPlate() == null || bus.getPlate().trim().isEmpty()) {

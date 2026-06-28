@@ -104,7 +104,36 @@ public class BusController {
 
         }
     }
+    @GetMapping("/route/{routeId}")
+    public ResponseEntity<List<BusDTO>> getByRoute(@PathVariable Long routeId) {
+        List<Bus> buses = service.getBusesByRoute(routeId);
 
+        return ResponseEntity.ok(
+                buses.stream()
+                        .map(BusDTO::create)
+                        .toList()
+        );
+    }
+    @GetMapping("/garage/{garageId}")
+    public ResponseEntity<List<BusDTO>> getByGarage(@PathVariable Long garageId) {
+        List<Bus> buses = service.getBusesByRoute(garageId);
+
+        return ResponseEntity.ok(
+                buses.stream()
+                        .map(BusDTO::create)
+                        .toList()
+        );
+    }
+    @GetMapping("/status/{statusId}")
+    public ResponseEntity<List<BusDTO>> getByStatus(@PathVariable Long statusId) {
+        List<Bus> buses = service.getBusesByStatus(statusId);
+
+        return ResponseEntity.ok(
+                buses.stream()
+                        .map(BusDTO::create)
+                        .toList()
+        );
+    }
     public Bus converter(BusDTO dto) {
         Bus bus = new Bus();
         bus.setPlate(dto.getPlate());

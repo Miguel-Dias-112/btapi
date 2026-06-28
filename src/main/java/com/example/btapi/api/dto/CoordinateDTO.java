@@ -5,6 +5,7 @@ import lombok.Data;
 import org.modelmapper.ModelMapper;
 @Data
 public class CoordinateDTO {
+    private Long id;
 
 
     private Double latitude;
